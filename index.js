@@ -154,6 +154,9 @@ let harmonicMean = numbers => {
     if (!Array.isArray(numbers)) {
         return null;
     }
+    if (numbers.some(value => value < 0)) {
+        return NaN;
+    }
     let total = numbers.reduce(function(sum, value) {
         return sum + (1/value);
     }, 0);
