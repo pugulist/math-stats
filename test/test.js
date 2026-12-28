@@ -66,6 +66,11 @@ describe('#stats', function() {
         var result = stats.harmonicMean([1, 2, 3]);
         expect(result).to.equal(1.6363636363636365);
     });
+    it('Harmonic Mean with a negative value', function() {
+        expect(Number.isNaN(stats.harmonicMean([-1, 1]))).to.equal(true);
+        expect(Number.isNaN(stats.harmonicMean([-2, 4]))).to.equal(true);
+        expect(Number.isNaN(stats.harmonicMean([0, 4, -1]))).to.equal(true);
+    });
     it('Geometric Mean', function() {
         var result = stats.geometricMean([1, 2, 3]);
         expect(result).to.be.closeTo(1.8171205928321397, 1e-12);
